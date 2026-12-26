@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <title>Registration Form - Tulipbyte Employee Onboarding</title>
+</head>
+
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="registration.html" aria-current="page">Registration Form</a>
+    <a href="training.html">Training and Policies</a>
+  </nav>
+
+  <header>
+    <h1>Employee registration</h1>
+    <p>Share a few details to help us prepare for your first day.</p>
+  </header>
+
+  <main>
+    <p class="form-note">This is a sample form for the Tulipbyte bootcamp project. It does not send or store your information.</p>
+
+    <form id="registration-form">
+      <label for="full-name">Full name
+        <input id="full-name" name="full-name" type="text" autocomplete="name" required>
+      </label>
+
+      <label for="email">Personal email
+        <input id="email" name="email" type="email" autocomplete="email" required>
+      </label>
+
+      <label for="phone">Phone number (optional)
+        <input id="phone" name="phone" type="tel" autocomplete="tel">
+      </label>
+
+      <label for="job-title">Job title
+        <input id="job-title" name="job-title" type="text" autocomplete="organization-title" required>
+      </label>
+
+      <label for="department">Department
+        <select id="department" name="department" required>
+          <option value="">Choose a department</option>
+          <option value="engineering">Engineering</option>
+          <option value="design">Design</option>
+          <option value="product">Product</option>
+          <option value="people-operations">People and Operations</option>
+          <option value="other">Other</option>
+        </select>
+      </label>
+
+      <label for="start-date">Start date
+        <input id="start-date" name="start-date" type="date" required>
+      </label>
+
+      <button class="button" type="submit">Submit registration</button>
+      <p id="form-status" role="status" aria-live="polite"></p>
+      <p>Need help with onboarding? Contact the <a href="contact.html">People team</a>.</p>
+    </form>
+  </main>
+
+  <footer>Tulipbyte is a dummy company made for a bootcamp project.</footer>
+
+  <script>
+    document.getElementById("registration-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      document.getElementById("form-status").textContent =
+        "Thanks! This demo does not send or store your information.";
+      this.reset();
+    });
+  </script>
+</body>
+</html>
